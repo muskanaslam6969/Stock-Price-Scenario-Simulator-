@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Define Your Risk™ | PSX Cement Scenario Simulator (PKR)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#081530;--p1:#102552;--p2:#0c1c40;--line:#24407c;--ink:#eaf0fc;--mute:#92a6d1;--ice:#7dd3fc;--gold:#f5c451;--teal:#5eead4;--red:#fb7185;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#1b3a7a66,transparent 45%),var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+header{padding:18px 4%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:40px;height:40px;border-radius:10px;border:1px solid var(--ice);display:grid;place-items:center;color:var(--ice);font:600 20px Fraunces,serif}
+.brand b{font:600 20px Fraunces,Georgia,serif}.brand small{display:block;color:var(--mute);font-size:12px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:12px;color:var(--ice)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;padding:10px 4%;background:#081530ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav a{color:var(--mute);text-decoration:none;padding:7px 13px;border-radius:6px;border:1px solid transparent}nav a:hover{color:var(--ink)}nav a.on{background:var(--p1);border-color:var(--line);color:var(--ice)}
+main{max-width:1440px;margin:auto;padding:28px 4% 20px}section{margin-bottom:34px}
+h1{font:600 clamp(28px,4vw,44px)/1.1 Fraunces,Georgia,serif;margin:0 0 8px}h2{font:600 22px Fraunces,Georgia,serif;margin:0 0 4px}
+.intro{color:var(--mute);max-width:75ch;margin:0 0 20px}
+.grid{display:grid;gap:14px}.k{grid-template-columns:repeat(3,1fr);margin-bottom:14px}.two{grid-template-columns:2fr 1fr;margin-bottom:14px}.eq2{grid-template-columns:1fr 1fr}
+.panel{background:linear-gradient(150deg,var(--p1),var(--p2));border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.lb{color:var(--mute);font-size:12px;margin-bottom:6px}.v{font-size:clamp(22px,2.6vw,31px);font-weight:600;letter-spacing:-.5px}.sub{color:var(--mute);font-size:12px;margin-top:2px}
+.ice{color:var(--ice)}.gold{color:var(--gold)}.teal{color:var(--teal)}.red{color:var(--red)}
+.ph{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.ph b{font-size:15px}.ph span{color:var(--mute);font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:6px 13px;cursor:pointer;font:inherit}.chip:hover,.chip.on{border-color:var(--ice);color:var(--ice)}
+.ctl{grid-template-columns:repeat(3,1fr);gap:16px 24px}.ctl label{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-bottom:6px}.ctl b{color:var(--ice);font-weight:500}
+select,input[type=number]{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}input[type=range]{width:100%;accent-color:var(--ice)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{background:transparent;border:1px solid var(--ice);color:var(--ice);border-radius:7px;padding:9px 16px;font:600 13px inherit;cursor:pointer}.btn.pr{background:var(--ice);color:#06223a}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mute);font-size:11px}.gl{stroke:#1d3466;stroke-dasharray:3 5}
+.lg{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:12px;margin-top:8px}.lg i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{padding:9px 10px;text-align:right;border-top:1px solid #1d3466;white-space:nowrap}th{color:var(--mute);font-weight:500;border-top:0}th:first-child,td:first-child{text-align:left}
+tr.c{cursor:pointer}tr.c:hover td,tr.sel td{background:#7dd3fc12}
+.bar{height:6px;background:#1a2f5f;border-radius:6px;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--teal))}
+.eqb{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px}.eqb h4{margin:0 0 6px;color:var(--ice);font-size:13px}.eqb code{display:block;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto}.eqb p{margin:6px 0 0;color:var(--mute);font-size:12px}
+.empty{color:var(--mute);padding:18px 0}footer{border-top:1px solid var(--line);padding:18px 4%;color:var(--mute);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.k{grid-template-columns:repeat(2,1fr)}.two,.eq2,.ctl{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand"><div class="logo">σ</div><div><b>Define Your Risk™</b><small>Volatility Adjusted Yield for options traders</small></div></div><div class="tags"><span class="tag">All prices in PKR (Rs)</span><span class="tag">PSX cement, Dec 2023 – Dec 2026</span></div></header>
+<nav><a href="#overview" class="on">Overview</a><a href="#lab">Scenario lab</a><a href="#yield">Option yield</a><a href="#market">PSX cement market</a><a href="#ledger">Scenario ledger</a><a href="#model">Model</a></nav>
+<main>
+<section id="overview"><h1>Stock Price Scenario Simulator</h1><p class="intro">Thousands of hypothetical future price paths for a PSX cement stock, built with geometric Brownian motion. Adjust drift and volatility, then see how much premium a covered call or cash-secured put pays for each unit of risk.</p>
+<div class="grid k" id="kpis"></div></section>
+<section id="lab"><h2>Scenario lab</h2><p class="intro">Pick a stock and a market view. Drift and volatility start from the stock’s own history and can be changed at any time.</p>
+<div class="panel" style="margin-bottom:14px"><div class="chips" id="chips"></div>
+<div class="grid ctl"><div><label for="sym">Stock</label><select id="sym"></select></div>
+<div><label>Drift μ per year <b id="vmu"></b></label><input type="range" id="mu" min="-60" max="100" aria-label="Drift"></div>
+<div><label>Volatility σ per year <b id="vsg"></b></label><input type="range" id="sg" min="5" max="100" aria-label="Volatility"></div>
+<div><label>Horizon, trading days <b id="vh"></b></label><input type="range" id="h" min="21" max="252" value="63"></div>
+<div><label>Simulated paths <b id="vn"></b></label><input type="range" id="n" min="500" max="5000" step="500" value="3000"></div>
+<div><label for="otm">Strike distance (%)</label><input type="number" id="otm" value="8" min="1" max="40"></div>
+<div><label for="rf">Risk-free rate (% per year, editable)</label><input type="number" id="rf" value="11" min="0" max="30" step="0.5"></div></div>
+<div class="btns"><button class="btn pr" id="go">Run simulation</button><button class="btn" id="save">Save to ledger</button></div></div>
+<div class="grid two"><div class="panel"><div class="ph"><b>Simulated price paths (Rs)</b><span id="cap"></span></div><svg id="c1" viewBox="0 0 900 380"></svg>
+<div class="lg"><span><i style="background:#eaf0fc"></i>History</span><span><i style="background:var(--teal)"></i>Median</span><span><i style="background:#5eead455"></i>25th–75th</span><span><i style="background:#5eead422"></i>5th–95th</span><span><i style="background:var(--gold)"></i>Strike</span></div></div>
+<div class="panel"><div class="ph"><b>End-of-horizon price (Rs)</b><span>Red: below today</span></div><svg id="c2" viewBox="0 0 420 380"></svg></div></div></section>
+<section id="yield"><h2>Option yield by strike</h2><p class="intro">Premium comes from Black-Scholes at the chosen volatility. Volatility Adjusted Yield (VAY) is annualised premium yield divided by σ, so a higher number means more income per unit of risk.</p>
+<div class="panel"><div class="tw"><table id="ty"></table></div></div></section>
+<section id="market"><h2>PSX cement market</h2><p class="intro">All ten stocks at the same horizon and strike, each using its own historical volatility. Click a row to load it into the lab.</p>
+<div class="panel"><div class="tw"><table id="tm"></table></div></div></section>
+<section id="ledger"><h2>Scenario ledger</h2><p class="intro">Save runs to compare different views side by side.</p>
+<div class="panel"><div class="tw" id="tl"></div><div class="btns"><button class="btn" id="clr">Clear ledger</button></div></div></section>
+<section id="model"><h2>Model</h2><p class="intro">The mathematics behind each number on this page.</p>
+<div class="grid eq2"><div class="eqb"><h4>Geometric Brownian motion</h4><code>dS = μ S dt + σ S dW
+S(t+dt) = S(t)·exp[(μ − σ²/2)dt + σ√dt·Z]</code><p>Z is a standard normal draw. Drift and σ are annualised from daily log returns.</p></div>
+<div class="eqb"><h4>Black-Scholes premium</h4><code>C = S·N(d1) − K·e^(−rT)·N(d2)
+P = K·e^(−rT)·N(−d2) − S·N(−d1)</code><p>Used for the covered call and cash-secured put premium.</p></div>
+<div class="eqb"><h4>Volatility Adjusted Yield</h4><code>Yield = (premium / capital) / T
+VAY = Yield / σ</code><p>Capital is the share price for a call and the strike for a put.</p></div>
+<div class="eqb"><h4>Risk measures</h4><code>VaR95 = S0 − 5th percentile of S(T)
+ES95 = S0 − mean of the worst 5%</code><p>Taken from the simulated paths, per share, in rupees.</p></div></div></section>
+</main>
+<footer><span>Educational tool. Not investment advice. Few PSX stocks have listed options, so treat premiums as theoretical.</span><span>KOHC, LUCK and THCCL source prices were re-based for apparent 1-for-5 jumps.</span></footer>
+<script>
+const D={"stocks":[{"sym":"ACPL","name":"Attock Cement","last":261.26,"first":99.63,"mu":0.399,"sg":0.4,"dd":-0.347},{"sym":"BWCL","name":"Bestway Cement","last":449.56,"first":199.0,"mu":0.309,"sg":0.28,"dd":-0.387},{"sym":"CHCC","name":"Cherat Cement","last":291.99,"first":163.87,"mu":0.267,"sg":0.391,"dd":-0.378},{"sym":"DGKC","name":"D.G. Khan Cement","last":202.47,"first":78.06,"mu":0.405,"sg":0.425,"dd":-0.45},{"sym":"FCCL","name":"Fauji Cement","last":61.65,"first":20.07,"mu":0.461,"sg":0.424,"dd":-0.396},{"sym":"KOHC","name":"Kohat Cement","last":92.64,"first":46.14,"mu":0.321,"sg":0.427,"dd":-0.384},{"sym":"LUCK","name":"Lucky Cement","last":419.88,"first":162.88,"mu":0.372,"sg":0.344,"dd":-0.331},{"sym":"MLCF","name":"Maple Leaf Cement Factory","last":107.59,"first":41.81,"mu":0.403,"sg":0.426,"dd":-0.441},{"sym":"PIOC","name":"Pioneer Cement","last":282.46,"first":112.85,"mu":0.406,"sg":0.452,"dd":-0.515},{"sym":"THCCL","name":"Thatta Cement","last":75.25,"first":3.63,"mu":1.159,"sg":0.558,"dd":-0.524}],"hist":{"ACPL":[99.6,103.8,102.8,90.3,94.8,90.1,87.0,87.6,93.3,97.4,92.2,102.7,99.4,100.0,97.6,99.4,95.6,91.8,95.8,97.5,93.8,91.9,137.2,159.5,196.4,204.0,235.7,269.9,224.2,223.9,244.6,252.0,256.9,253.7,267.0,260.4,278.7,310.0,299.1,282.5,281.1,284.1,293.5,288.5,289.3,282.1,303.5,295.3,276.2,279.1,279.1,281.9,283.9,282.0,277.1,284.7,276.3,268.8,267.0,265.1,248.9,216.4,221.5,233.9,240.0,220.0,227.1,227.6,238.6,230.4,232.7,228.1,238.6,230.0,246.8,267.0,263.9,261.3],"BWCL":[199.0,198.1,194.2,193.0,197.2,197.3,210.9,210.0,200.0,220.9,208.7,220.0,210.0,211.1,223.7,241.2,236.6,237.4,236.7,237.6,243.9,243.8,274.3,299.9,299.9,350.6,358.6,358.7,344.0,354.8,355.0,362.1,376.5,384.0,398.0,417.2,403.3,401.4,401.8,405.0,412.8,457.9,532.2,543.3,575.2,568.5,654.5,628.0,575.7,558.1,524.0,549.3,528.1,528.3,524.1,510.3,492.9,450.6,435.0,423.8,488.0,441.5,444.9,439.0,474.4,480.4,499.5,503.7,500.5,486.8,471.9,445.1,438.7,445.3,452.7,459.5,468.5,449.6],"CHCC":[163.9,167.6,166.6,157.9,157.9,152.1,157.4,153.4,152.4,160.9,160.3,168.0,153.0,155.8,158.5,167.8,170.1,165.7,166.1,166.8,175.7,180.3,191.2,290.3,278.0,295.0,289.4,273.7,256.9,250.1,264.6,262.5,275.0,250.0,266.7,266.5,274.2,261.9,274.2,293.4,290.7,294.5,299.4,344.4,359.0,353.2,364.1,349.6,324.4,312.2,324.0,353.3,348.0,345.6,332.2,319.9,303.4,259.0,248.7,242.9,306.3,274.3,264.4,275.2,316.7,338.7,325.0,322.2,336.2,307.0,294.8,277.2,265.4,266.6,271.0,299.4,290.0,292.0],"DGKC":[78.1,81.1,81.4,73.9,73.6,66.9,68.7,68.1,65.1,69.9,75.4,89.1,83.4,88.2,89.7,90.2,91.7,79.4,80.1,82.2,74.2,80.8,80.6,88.3,85.7,92.9,103.5,104.9,102.0,104.6,108.1,121.3,133.9,135.3,127.0,118.8,150.7,155.0,155.4,157.5,168.2,172.7,181.9,191.4,209.9,240.5,259.9,244.2,225.1,209.7,219.2,248.2,244.0,228.7,236.3,224.0,214.4,183.3,160.0,151.5,202.8,174.9,174.6,193.9,221.1,220.1,217.3,213.9,217.0,218.3,203.3,196.3,183.0,179.0,182.4,201.0,202.5,202.5],"FCCL":[20.1,19.9,20.0,19.1,18.2,17.8,17.7,17.7,17.0,19.6,19.6,22.6,21.7,22.3,22.7,23.1,22.5,20.3,22.3,23.5,24.0,27.4,29.5,34.9,33.0,38.4,36.3,36.6,34.7,37.7,37.8,40.8,45.3,46.4,46.9,43.0,47.5,45.9,45.2,44.6,46.6,45.8,49.5,52.8,59.0,58.0,60.8,57.2,50.1,50.3,52.2,57.7,55.6,58.8,59.1,56.0,52.8,43.8,39.0,41.1,53.0,47.9,47.2,52.9,57.4,56.2,54.2,56.5,58.0,56.7,53.6,53.0,50.0,51.3,53.8,59.8,60.2,61.7],"KOHC":[46.1,43.8,47.3,46.9,45.5,41.8,42.0,42.8,43.6,43.1,43.8,44.1,41.3,41.9,50.7,54.8,51.4,47.1,49.3,63.7,58.2,61.0,63.9,86.6,83.4,86.4,80.2,77.5,74.2,71.9,72.6,81.8,81.0,77.6,78.1,74.6,76.8,76.2,75.4,76.6,80.6,84.6,91.4,102.6,103.6,101.9,106.1,102.8,96.7,94.0,100.0,105.1,122.3,113.7,114.1,108.6,100.9,85.8,84.1,80.0,93.7,81.1,81.0,91.0,90.3,106.0,101.5,90.0,102.6,96.0,92.7,90.3,86.9,83.3,86.2,96.0,97.7,92.6],"LUCK":[162.9,159.5,162.1,156.0,148.1,144.5,147.3,151.7,152.1,160.0,167.5,178.6,177.3,178.1,179.8,184.9,180.5,172.1,166.9,175.2,177.0,181.0,173.3,197.4,209.2,211.6,236.5,220.1,222.1,215.2,248.4,287.4,294.3,299.3,337.9,350.3,351.2,324.2,335.5,346.4,355.0,357.1,374.9,424.6,443.2,480.6,479.1,458.5,442.3,424.3,436.7,497.3,490.4,507.8,495.2,468.6,436.5,383.0,354.9,371.2,449.4,411.2,406.5,437.1,469.4,461.8,459.5,456.6,454.4,440.0,428.5,421.7,407.5,400.3,395.5,439.9,421.0,419.9],"MLCF":[41.8,40.6,40.8,38.5,38.0,37.7,38.0,37.1,35.8,37.0,36.1,39.8,37.5,37.1,37.8,38.8,37.4,32.9,32.7,34.3,32.2,35.3,37.9,41.7,40.1,45.7,47.3,45.9,44.3,44.0,45.7,51.2,58.0,59.7,62.3,66.5,75.9,75.7,77.3,84.0,85.2,83.6,84.4,93.0,103.8,107.2,108.6,102.5,92.3,90.1,102.5,122.0,117.3,119.7,122.2,112.4,108.4,84.3,82.0,73.2,95.9,77.9,82.4,88.0,98.1,106.5,100.9,96.6,103.0,101.7,99.1,94.8,88.2,89.2,92.0,105.1,107.4,107.6],"PIOC":[112.8,115.2,117.1,115.6,115.4,112.5,116.2,132.4,121.4,137.3,145.2,162.4,152.7,155.1,171.0,179.8,177.6,155.3,160.2,173.9,181.2,193.6,199.4,203.0,188.3,221.6,210.6,201.0,194.2,176.6,182.9,193.2,213.2,208.7,226.2,208.2,218.0,211.2,211.8,215.3,217.1,214.8,223.5,249.6,256.0,259.5,246.1,230.2,216.8,222.0,338.2,410.4,392.8,398.7,398.4,352.6,274.7,240.1,227.4,210.9,253.0,218.1,243.1,262.3,292.3,270.0,269.5,295.9,276.2,268.3,255.0,246.6,231.0,230.1,235.6,275.0,281.8,282.5],"THCCL":[3.6,3.6,3.9,3.9,3.7,3.7,3.8,3.9,4.0,4.6,5.2,7.3,7.3,6.8,7.0,7.8,10.3,9.7,10.8,10.4,13.1,16.3,21.2,22.9,28.1,33.8,36.8,45.7,43.4,38.6,38.8,38.1,41.2,43.4,41.4,37.6,35.9,35.8,39.6,37.7,37.3,45.8,45.6,44.4,44.7,51.1,77.3,92.6,91.1,88.1,83.8,88.8,84.2,84.3,74.7,68.9,59.0,52.5,51.3,52.2,59.9,53.7,51.7,57.5,70.6,65.0,71.1,65.8,64.7,75.6,79.0,76.7,68.8,65.0,73.5,74.4,76.2,75.2]}},S=D.stocks,$=i=>document.getElementById(i);let cur=S.find(s=>s.sym=='LUCK'),L=[],last=null;
+const fm=(x,d=0)=>'Rs '+x.toLocaleString('en-PK',{maximumFractionDigits:d,minimumFractionDigits:d}),pc=(x,d=1)=>(x*100).toFixed(d)+'%';
+function cdf(x){const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p}
+function bs(S0,K,T,r,s,c){const d1=(Math.log(S0/K)+(r+s*s/2)*T)/(s*Math.sqrt(T)),d2=d1-s*Math.sqrt(T);return c?S0*cdf(d1)-K*Math.exp(-r*T)*cdf(d2):K*Math.exp(-r*T)*cdf(-d2)-S0*cdf(-d1)}
+const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2831853*Math.random())};
+const PR=[['Historical',null],['Bullish',[.25,.9]],['Bearish',[-.3,1.1]],['Calm market',[.1,.6]],['High volatility',[.1,1.6]]];
+$('chips').innerHTML=PR.map((p,i)=>`<button class="chip" data-i="${i}">${p[0]}</button>`).join('');
+$('sym').innerHTML=S.map(s=>`<option value="${s.sym}">${s.sym} – ${s.name}</option>`).join('');
+function pick(s,pre){cur=s;$('sym').value=s.sym;let m=s.mu,v=s.sg;if(pre){m=pre[0]*1+(pre[0]>0?0:0);v=s.sg*pre[1];if(pre[0]>=0.2)m=Math.max(.2,s.mu)+.1;if(pre[0]==.1)m=s.mu*.5}$('mu').value=Math.round(m*100);$('sg').value=Math.round(v*100);run()}
+const cfg=()=>({mu:$('mu').value/100,sg:$('sg').value/100,H:+$('h').value,N:+$('n').value,otm:$('otm').value/100,rf:$('rf').value/100});
+function run(){const{mu,sg,H,N,otm,rf}=cfg(),S0=cur.last,dt=1/252;
+$('vmu').textContent=pc(mu,0);$('vsg').textContent=pc(sg,0);$('vh').textContent=H;$('vn').textContent=N.toLocaleString();
+const P=new Float32Array(N*(H+1)),dr=(mu-sg*sg/2)*dt,vs=sg*Math.sqrt(dt);
+for(let i=0;i<N;i++){let x=S0;P[i*(H+1)]=x;for(let t=1;t<=H;t++){x*=Math.exp(dr+vs*gauss());P[i*(H+1)+t]=x}}
+const q=[.05,.25,.5,.75,.95],B=q.map(()=>new Float32Array(H+1)),col=new Float32Array(N);
+for(let t=0;t<=H;t++){for(let i=0;i<N;i++)col[i]=P[i*(H+1)+t];col.sort();q.forEach((p,k)=>B[k][t]=col[Math.min(N-1,Math.floor(p*N))])}
+const end=Array.from({length:N},(_,i)=>P[i*(H+1)+H]).sort((a,b)=>a-b),T=H/252,K=S0*(1+otm),Kp=S0*(1-otm);
+const cp=bs(S0,K,T,rf,sg,1),pp=bs(S0,Kp,T,rf,sg,0),cy=cp/S0/T,py=pp/Kp/T,k5=Math.floor(.05*N),
+var95=S0-end[k5],es=S0-end.slice(0,k5).reduce((a,b)=>a+b,0)/k5,pl=end.filter(v=>v<S0).length/N,mean=end.reduce((a,b)=>a+b)/N;
+last={sym:cur.sym,mu,sg,H,otm,vay:cy/sg,vayp:py/sg,var95,pl};
+$('kpis').innerHTML=[['VOLATILITY ADJUSTED YIELD, COVERED CALL',(cy/sg).toFixed(2),'ice',`${fm(cp,2)} premium, ${pc(cy)} a year`],['VOLATILITY ADJUSTED YIELD, CASH-SECURED PUT',(py/sg).toFixed(2),'teal',`${fm(pp,2)} premium, ${pc(py)} a year`],['EXPECTED END PRICE',fm(mean,2),'',`Today ${fm(S0,2)}, median ${fm(B[2][H],2)}`],['95% VALUE AT RISK',fm(var95,2),'gold','Loss per share exceeded in 1 of 20 paths'],['EXPECTED SHORTFALL 95%',fm(es,2),'red','Average loss in the worst 5% of paths'],['CHANCE OF FINISHING BELOW TODAY',pc(pl,0),'',`Chance the call is exercised: ${pc(end.filter(v=>v>K).length/N,0)}`]].map(k=>`<div class="panel"><div class="lb">${k[0]}</div><div class="v ${k[2]}">${k[1]}</div><div class="sub">${k[3]}</div></div>`).join('');
+$('cap').textContent=`${cur.name}, ${N.toLocaleString()} paths, ${H} days`;
+// fan chart
+const hs=D.hist[cur.sym],n0=hs.length,W=900,Ht=380,m={l:64,r:12,t:12,b:26},tot=n0+H/10;
+const lo=Math.min(...B[0],...hs)*.97,hi=Math.max(...B[4],...hs)*1.03,X=i=>m.l+i/tot*(W-m.l-m.r),Y=v=>Ht-m.b-(v-lo)/(hi-lo)*(Ht-m.t-m.b);
+const xt=t=>X(n0-1+t/10),d=(a,f)=>a.map((v,i)=>(i?'L':'M')+f(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+let s='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="4" y="${Y(v)+4}">Rs ${v.toFixed(0)}</text>`}
+for(let i=0;i<Math.min(N,60);i++){const a=[];for(let t=0;t<=H;t+=Math.max(1,Math.floor(H/60)))a.push(P[i*(H+1)+t]);s+=`<path d="${d(a,j=>xt(j*Math.max(1,Math.floor(H/60))))}" fill="none" stroke="#5eead4" stroke-opacity=".12"/>`}
+const st=Math.max(1,Math.floor(H/60)),idx=[];for(let t=0;t<=H;t+=st)idx.push(t);if(idx[idx.length-1]!=H)idx.push(H);
+const bd=(a,b,c)=>{const f=k=>idx.map(t=>(xt(t)).toFixed(1)+','+Y(B[k][t]).toFixed(1));return `<polygon fill="${c}" points="${f(b).join(' ')} ${f(a).reverse().join(' ')}"/>`};
+s+=bd(0,4,'#5eead422')+bd(1,3,'#5eead455')+`<polyline fill="none" stroke="#5eead4" stroke-width="2" points="${idx.map(t=>xt(t).toFixed(1)+','+Y(B[2][t]).toFixed(1)).join(' ')}"/>`;
+s+=`<path d="${d(hs,X)}" fill="none" stroke="#eaf0fc" stroke-width="1.5"/>`;
+if(K<hi)s+=`<line x1="${X(n0-1)}" x2="${W-m.r}" y1="${Y(K)}" y2="${Y(K)}" stroke="#f5c451" stroke-dasharray="6 4"/><text x="${W-m.r-4}" y="${Y(K)-5}" text-anchor="end" style="fill:#f5c451">Strike ${fm(K)}</text>`;
+s+=`<text x="${m.l}" y="${Ht-8}">Past 3 years</text><text x="${W-m.r}" y="${Ht-8}" text-anchor="end">Next ${H} trading days</text>`;$('c1').innerHTML=s;
+// histogram
+const bins=22,a=end[Math.floor(.005*N)],z=end[Math.floor(.995*N)],bw=(z-a)/bins,ct=Array(bins).fill(0);end.forEach(v=>{const b=Math.floor((v-a)/bw);if(b>=0&&b<bins)ct[b]++});
+const mx=Math.max(...ct),pw=400/bins;let h2='';ct.forEach((c,i)=>{const bh=c/mx*310;h2+=`<rect x="${10+i*pw+1}" y="${340-bh}" width="${pw-2}" height="${bh}" fill="${a+(i+1)*bw<=S0?'#fb7185':'#5eead4'}" rx="2"/>`});
+const xs=10+(S0-a)/(z-a)*400;h2+=`<text x="10" y="366">${fm(a)}</text><text x="410" y="366" text-anchor="end">${fm(z)}</text>`;if(xs>10&&xs<410)h2+=`<line x1="${xs}" x2="${xs}" y1="14" y2="340" stroke="#f5c451"/><text x="${xs+4}" y="22" style="fill:#f5c451">Today</text>`;$('c2').innerHTML=h2;
+// yield table
+const sk=[.03,.05,.08,.1,.15];let t='<tr><th>Strike distance</th><th>Call strike</th><th>Call premium</th><th>Call yield a year</th><th>Call VAY</th><th>Chance exercised</th><th>Put strike</th><th>Put premium</th><th>Put VAY</th><th>Chance assigned</th></tr>';
+sk.forEach(k=>{const K1=S0*(1+k),K2=S0*(1-k),c=bs(S0,K1,T,rf,sg,1),p=bs(S0,K2,T,rf,sg,0);t+=`<tr class="${Math.abs(k-otm)<.0005?'sel':''}"><td>${pc(k,0)}</td><td>${fm(K1,2)}</td><td>${fm(c,2)}</td><td>${pc(c/S0/T)}</td><td class="ice">${(c/S0/T/sg).toFixed(2)}</td><td>${pc(end.filter(v=>v>K1).length/N,0)}</td><td>${fm(K2,2)}</td><td>${fm(p,2)}</td><td class="teal">${(p/K2/T/sg).toFixed(2)}</td><td>${pc(end.filter(v=>v<K2).length/N,0)}</td></tr>`});$('ty').innerHTML=t;
+// market
+const rows=S.map(x=>{const c=bs(x.last,x.last*(1+otm),T,rf,x.sg,1);return{x,c,v:c/x.last/T/x.sg}}).sort((a,b)=>b.v-a.v),mv=rows[0].v;
+$('tm').innerHTML='<tr><th>Stock</th><th>Last price</th><th>3-year change</th><th>Drift μ</th><th>Volatility σ</th><th>Max drawdown</th><th>Call premium</th><th>Call VAY</th><th>Rank</th></tr>'+rows.map((r,i)=>`<tr class="c ${r.x.sym==cur.sym?'sel':''}" data-s="${r.x.sym}"><td>${r.x.sym} – ${r.x.name}</td><td>${fm(r.x.last,2)}</td><td>${pc(r.x.last/r.x.first-1,0)}</td><td>${pc(r.x.mu)}</td><td>${pc(r.x.sg)}</td><td class="red">${pc(r.x.dd,0)}</td><td>${fm(r.c,2)}</td><td><div class="bar"><i style="width:${r.v/mv*100}%"></i></div>${r.v.toFixed(2)}</td><td>${i+1}</td></tr>`).join('');
+document.querySelectorAll('tr.c').forEach(r=>r.onclick=()=>{pick(S.find(s=>s.sym==r.dataset.s));scrollTo({top:$('lab').offsetTop-60})});
+}
+function led(){$('tl').innerHTML=L.length?'<table><tr><th>Stock</th><th>Drift μ</th><th>Volatility σ</th><th>Days</th><th>Strike</th><th>Call VAY</th><th>Put VAY</th><th>95% VaR</th><th>Chance of loss</th></tr>'+L.map(r=>`<tr><td>${r.sym}</td><td>${pc(r.mu,0)}</td><td>${pc(r.sg,0)}</td><td>${r.H}</td><td>${pc(r.otm,0)}</td><td class="ice">${r.vay.toFixed(2)}</td><td class="teal">${r.vayp.toFixed(2)}</td><td>${fm(r.var95,2)}</td><td>${pc(r.pl,0)}</td></tr>`).join('')+'</table>':'<div class="empty">No saved scenarios yet. Run a simulation and select Save to ledger.</div>'}
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==b));const p=PR[b.dataset.i][1];if(!p)return pick(cur);$('mu').value=Math.round(p[0]*100);$('sg').value=Math.round(cur.sg*p[1]*100/ (p[1]>=1?1:1));if(p[1]==.6)$('sg').value=Math.round(cur.sg*60);if(p[1]==1.6)$('sg').value=Math.round(cur.sg*160);if(p[1]==.9||p[1]==1.1)$('sg').value=Math.round(cur.sg*p[1]*100);run()};
+$('sym').onchange=e=>pick(S.find(s=>s.sym==e.target.value));$('go').onclick=run;
+$('save').onclick=()=>{if(last){L.push({...last});led()}};$('clr').onclick=()=>{L=[];led()};
+['mu','sg','h','n','otm','rf'].forEach(i=>$(i).oninput=()=>{clearTimeout(window._t);window._t=setTimeout(run,150)});
+const links=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('section').forEach(s=>io.observe(s));
+led();pick(cur);
+</script></body></html>
